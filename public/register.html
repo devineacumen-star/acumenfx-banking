@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Demo Registration</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #06234b, #0d5797);
+  color: #142b49;
+  padding: 35px 18px;
+}
+
+header {
+  max-width: 1050px;
+  margin: 0 auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 29px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #ff982f;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+}
+
+header a.back {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  background: white;
+  border-radius: 13px;
+  padding: 38px;
+  box-shadow: 0 20px 55px rgba(0,0,0,.25);
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccd6e3;
+  border-radius: 6px;
+  margin-bottom: 21px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #1265b5;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #0a4389;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #062e62;
+}
+
+#message {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a34b32;
+}
+
+.notice {
+  background: #edf4fc;
+  border-left: 4px solid #1685ed;
+  padding: 13px;
+  margin-bottom: 25px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #34516f;
+}
+
+footer {
+  max-width: 540px;
+  margin: 25px auto 0;
+  color: #d7e4f5;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+@media(max-width: 500px) {
+  .container {
+    padding: 27px 21px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  header {
+    margin-bottom: 25px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <svg class="logo" viewBox="0 0 100 100">
+      <path d="M8 85 L43 13 Q48 3 55 13 L88 85 L68 85 L49 43 L28 85 Z"
+        fill="#1685ed"/>
+      <path d="M15 85 L55 85 L90 54 Q75 56 59 68 L15 85"
+        fill="#ff982f"/>
+    </svg>
+    <div>Acumen<span>Fx</span></div>
+  </a>
+
+  <a href="index.html" class="back">← Back to Sign In</a>
+</header>
+
+<main class="container">
+
+  <h1>Create Your Demo Profile</h1>
+
+  <p class="subtitle">
+    Welcome to AcumenFx. Complete this demonstration form
+    to explore the planned account experience.
+  </p>
+
+  <div class="notice">
+    DEMONSTRATION ONLY. This form is not connected to a real
+    bank or account system. Do not enter real personal or
+    banking information.
+  </div>
+
+  <form id="registerForm">
+
+    <label for="fullname">Demo Display Name</label>
+    <input
+      type="text"
+      id="fullname"
+      placeholder="Example: Alex Morgan"
+      required
+    >
+
+    <label for="email">Demo Email Address</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="alex@example.test"
+      required
+    >
+
+    <label for="username">Choose a Demo Username</label>
+    <input
+      type="text"
+      id="username"
+      placeholder="Choose a username"
+      required
+    >
+
+    <label for="password">Demo Password</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter a fictional password"
+      required
+    >
+
+    <button type="submit">Create Demo Profile</button>
+
+    <p id="message" role="status"></p>
+
+  </form>
+
+</main>
+
+<footer>
+  AcumenFx Banking Demo<br>
+  This is a fictional demonstration. No real account is created
+  and no information is transmitted or saved.
+</footer>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Registration is not connected yet. No information was sent or saved. We'll connect the demo account system in a later step.";
+});
+</script>
+
+</body>
+</html>

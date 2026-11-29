@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Notifications</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #17243b;
+}
+
+header {
+  background: #101d35;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #f4a27d;
+}
+
+header small {
+  color: #c5d0e2;
+}
+
+.container {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #1769d2;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.heading {
+  margin-bottom: 25px;
+}
+
+.heading p {
+  color: #718096;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff3e8;
+  color: #92521e;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.notification {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 13px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.035);
+}
+
+.notification-icon {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e8f1ff;
+  color: #1769d2;
+  font-size: 20px;
+}
+
+.notification h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.notification p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.time {
+  display: block;
+  color: #9aa6b6;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+footer {
+  text-align: center;
+  color: #718096;
+  font-size: 12px;
+  padding: 30px 15px;
+}
+
+@media(max-width: 500px) {
+  .notification {
+    padding: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Acumen<span>Fx</span></div>
+  <small>Notifications · Demo</small>
+</header>
+
+<main class="container">
+
+  <a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+  <div class="heading">
+    <h1>Notifications</h1>
+    <p>Your fictional account alerts and activity updates.</p>
+  </div>
+
+  <div class="notice">
+    DEMONSTRATION ONLY: All notifications below are sample messages.
+    They do not represent real banking activity or security alerts.
+  </div>
+
+  <section>
+
+    <div class="notification">
+      <div class="notification-icon">↗</div>
+      <div>
+        <h3>Sample Deposit Recorded</h3>
+        <p>A fictional deposit of $1,500.00 has been added to the sample account activity.</p>
+        <span class="time">November 25, 2026 · Sample activity</span>
+      </div>
+    </div>
+
+    <div class="notification">
+      <div class="notification-icon">▤</div>
+      <div>
+        <h3>Sample Statement Available</h3>
+        <p>Your November 2026 demonstration statement is available for viewing.</p>
+        <span class="time">November 26, 2026 · Sample update</span>
+      </div>
+    </div>
+
+    <div class="notification">
+      <div class="notification-icon">◇</div>
+      <div>
+        <h3>Card Information Updated</h3>
+        <p>The fictional debit and virtual card previews are available in My Cards.</p>
+        <span class="time">November 27, 2026 · Sample update</span>
+      </div>
+    </div>
+
+    <div class="notification">
+      <div class="notification-icon">!</div>
+      <div>
+        <h3>Security Information</h3>
+        <p>Never enter real banking credentials or payment card details into this demonstration website.</p>
+        <span class="time">November 28, 2026 · Demo announcement</span>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 AcumenFx · Fictional Banking Demonstration
+</footer>
+<script src="demo-session.js"></script>
+</body>
+</html>

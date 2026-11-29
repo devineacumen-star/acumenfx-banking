@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Demo Transactions</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #172c49;
+}
+
+header {
+  background: #06234b;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: #ff982f;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.heading p {
+  color: #8290a3;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff3df;
+  border: 1px solid #f2dfbd;
+  color: #88551c;
+  padding: 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e5ebf3;
+  border-radius: 9px;
+}
+
+.summary-card p {
+  font-size: 12px;
+  color: #8290a3;
+  margin-bottom: 12px;
+}
+
+.summary-card h2 {
+  font-size: 23px;
+}
+
+.controls {
+  background: white;
+  padding: 20px;
+  border: 1px solid #e5ebf3;
+  border-radius: 9px 9px 0 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+  padding: 12px;
+  border: 1px solid #cbd6e5;
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.controls input {
+  flex: 1;
+}
+
+.table-wrap {
+  background: white;
+  border: 1px solid #e5ebf3;
+  border-top: none;
+  border-radius: 0 0 9px 9px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th {
+  background: #f7f9fc;
+  color: #8290a3;
+  font-size: 11px;
+  text-align: left;
+  padding: 16px;
+}
+
+td {
+  padding: 18px 16px;
+  border-top: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.description {
+  font-weight: bold;
+}
+
+.reference {
+  display: block;
+  margin-top: 5px;
+  color: #94a1b3;
+  font-size: 11px;
+}
+
+.credit {
+  color: #168653;
+  font-weight: bold;
+}
+
+.debit {
+  color: #30425b;
+  font-weight: bold;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #e8f6ee;
+  color: #168653;
+  font-size: 11px;
+}
+
+.empty {
+  display: none;
+  padding: 25px;
+  text-align: center;
+  color: #8290a3;
+  font-size: 13px;
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 17px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .container {
+    margin-top: 25px;
+  }
+
+  .heading h1 {
+    font-size: 24px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls input,
+  .controls select {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Acumen<span>Fx</span></div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <div>
+      <h1>Transactions</h1>
+      <p>Review your fictional account activity.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    DEMONSTRATION ONLY. Every transaction and amount on this
+    page is fictional. No actual payments or transfers have occurred.
+  </div>
+
+  <section class="summary">
+
+    <div class="summary-card">
+      <p>Sample Money In</p>
+      <h2 class="credit">$5,300.00</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Sample Money Out</p>
+      <h2>$220.50</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Sample Transactions</p>
+      <h2>4</h2>
+    </div>
+
+  </section>
+
+  <section class="controls">
+
+    <input
+      type="search"
+      id="search"
+      placeholder="Search description or reference..."
+    >
+
+    <select id="type">
+      <option value="all">All Transactions</option>
+      <option value="credit">Money In</option>
+      <option value="debit">Money Out</option>
+    </select>
+
+  </section>
+
+  <section class="table-wrap">
+
+    <table>
+      <thead>
+        <tr>
+          <th>DESCRIPTION</th>
+          <th>DATE</th>
+          <th>TYPE</th>
+          <th>AMOUNT</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+
+      <tbody id="transactionList">
+
+        <tr data-type="credit">
+          <td>
+            <span class="description">Demo Salary Deposit</span>
+            <span class="reference">REF: DEMO-1001</span>
+          </td>
+          <td>Nov 25, 2026</td>
+          <td>Money In</td>
+          <td class="credit">+$4,500.00</td>
+          <td><span class="status">Sample</span></td>
+        </tr>
+
+        <tr data-type="debit">
+          <td>
+            <span class="description">Online Shopping Example</span>
+            <span class="reference">REF: DEMO-1002</span>
+          </td>
+          <td>Nov 23, 2026</td>
+          <td>Money Out</td>
+          <td class="debit">-$125.50</td>
+          <td><span class="status">Sample</span></td>
+        </tr>
+
+        <tr data-type="credit">
+          <td>
+            <span class="description">Demo Savings Deposit</span>
+            <span class="reference">REF: DEMO-1003</span>
+          </td>
+          <td>Nov 20, 2026</td>
+          <td>Money In</td>
+          <td class="credit">+$800.00</td>
+          <td><span class="status">Sample</span></td>
+        </tr>
+
+        <tr data-type="debit">
+          <td>
+            <span class="description">Utility Bill Example</span>
+            <span class="reference">REF: DEMO-1004</span>
+          </td>
+          <td>Nov 18, 2026</td>
+          <td>Money Out</td>
+          <td class="debit">-$95.00</td>
+          <td><span class="status">Sample</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="empty" id="empty">
+      No matching sample transactions found.
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+const search = document.getElementById("search");
+const type = document.getElementById("type");
+const rows = document.querySelectorAll("#transactionList tr");
+const empty = document.getElementById("empty");
+
+function filterTransactions() {
+  const query = search.value.toLowerCase();
+  const selectedType = type.value;
+  let visible = 0;
+
+  rows.forEach(row => {
+    const matchesText = row.textContent.toLowerCase().includes(query);
+    const matchesType =
+      selectedType === "all" || row.dataset.type === selectedType;
+
+    const show = matchesText && matchesType;
+
+    row.style.display = show ? "" : "none";
+
+    if (show) visible++;
+  });
+
+  empty.style.display = visible === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", filterTransactions);
+type.addEventListener("change", filterTransactions);
+</script>
+<script src="demo-session.js"></script>
+</body>
+</html>

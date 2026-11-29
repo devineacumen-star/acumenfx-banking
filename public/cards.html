@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | My Cards</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #17243b;
+}
+
+header {
+  background: #101d35;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #f4a27d;
+}
+
+header small {
+  color: #c5d0e2;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #1769d2;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.heading {
+  margin-bottom: 25px;
+}
+
+.heading p {
+  color: #718096;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff3e8;
+  color: #92521e;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.card {
+  min-height: 220px;
+  border-radius: 16px;
+  padding: 25px;
+  color: white;
+  background: linear-gradient(135deg, #142c50, #1769d2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 22px rgba(16, 29, 53, 0.15);
+}
+
+.card.virtual {
+  background: linear-gradient(135deg, #303044, #76527d);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.card-type {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.chip {
+  width: 42px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e5d6a4, #b7a56c);
+}
+
+.card-number {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.card-info {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.card-info h3 {
+  margin-bottom: 15px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9edf3;
+  font-size: 14px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row span:first-child {
+  color: #718096;
+}
+
+.status {
+  color: #187344;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #718096;
+  font-size: 12px;
+  padding: 30px 15px;
+}
+
+@media(max-width: 650px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 210px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Acumen<span>Fx</span></div>
+  <small>My Cards · Demo</small>
+</header>
+
+<main class="container">
+
+  <a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+  <div class="heading">
+    <h1>My Cards</h1>
+    <p>View your fictional AcumenFx demonstration cards.</p>
+  </div>
+
+  <div class="notice">
+    FICTIONAL DEMONSTRATION ONLY. These are sample card designs.
+    They are not payment cards and cannot be used for purchases,
+    withdrawals, or financial transactions.
+  </div>
+
+  <section class="cards">
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-brand">AcumenFx</div>
+          <div class="card-type">DEMO DEBIT CARD</div>
+        </div>
+        <div class="chip"></div>
+      </div>
+
+      <div class="card-number">•••• •••• •••• 4821</div>
+
+      <div class="card-bottom">
+        <div>
+          <small>Cardholder</small><br>
+          DEMO CUSTOMER
+        </div>
+        <div>
+          <small>Type</small><br>
+          DEBIT
+        </div>
+      </div>
+    </div>
+
+    <div class="card virtual">
+      <div class="card-top">
+        <div>
+          <div class="card-brand">AcumenFx</div>
+          <div class="card-type">DEMO VIRTUAL CARD</div>
+        </div>
+        <div class="chip"></div>
+      </div>
+
+      <div class="card-number">•••• •••• •••• 7392</div>
+
+      <div class="card-bottom">
+        <div>
+          <small>Cardholder</small><br>
+          DEMO CUSTOMER
+        </div>
+        <div>
+          <small>Type</small><br>
+          VIRTUAL
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="card-info">
+    <h3>Card Information</h3>
+
+    <div class="info-row">
+      <span>Debit Card</span>
+      <span class="status">Sample Active</span>
+    </div>
+
+    <div class="info-row">
+      <span>Virtual Card</span>
+      <span class="status">Sample Active</span>
+    </div>
+
+    <div class="info-row">
+      <span>Card Controls</span>
+      <strong>Demo Preview Only</strong>
+    </div>
+
+    <div class="info-row">
+      <span>Payment Services</span>
+      <strong>Unavailable</strong>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 AcumenFx · Fictional Banking Demonstration
+</footer>
+<script src="demo-session.js"></script>
+</body>
+</html>

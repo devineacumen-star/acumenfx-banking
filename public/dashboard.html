@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Demo Dashboard</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #172c49;
+}
+
+header {
+  height: 75px;
+  background: #06234b;
+  color: white;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: #ff982f;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1685ed;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+  width: 235px;
+  background: white;
+  padding: 30px 18px;
+  border-right: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.sidebar h4 {
+  color: #94a1b3;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 15px 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 12px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  color: #53647b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a.active {
+  background: #eaf3ff;
+  color: #0a4389;
+  font-weight: bold;
+}
+
+.sidebar a:hover {
+  background: #f1f5fa;
+}
+
+.main {
+  flex: 1;
+  padding: 35px 5%;
+  min-width: 0;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  color: #7b899c;
+  font-size: 14px;
+}
+
+.demo-tag {
+  padding: 9px 13px;
+  background: #fff0dd;
+  color: #a85c12;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.balance-card {
+  background: linear-gradient(120deg, #07336c, #1265b5);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(6,35,75,.12);
+}
+
+.balance-card p {
+  color: #d2e4fa;
+  font-size: 13px;
+}
+
+.balance {
+  font-size: 39px;
+  font-weight: bold;
+  margin: 14px 0;
+}
+
+.account-number {
+  font-size: 12px;
+  color: #d2e4fa;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  border: 1px solid #e8edf4;
+}
+
+.stat-card p {
+  font-size: 12px;
+  color: #8290a3;
+  margin-bottom: 12px;
+}
+
+.stat-card h3 {
+  font-size: 23px;
+}
+
+.stat-card small {
+  display: block;
+  margin-top: 9px;
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.section {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e8edf4;
+  padding: 23px;
+  margin-bottom: 25px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+}
+
+.section-heading span {
+  font-size: 12px;
+  color: #1685ed;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.action {
+  background: #f4f7fb;
+  padding: 19px 10px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #294664;
+}
+
+.action-icon {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.activity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.activity:last-child {
+  border-bottom: none;
+}
+
+.activity-name {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.activity-date {
+  font-size: 11px;
+  color: #8996a7;
+  margin-top: 6px;
+}
+
+.amount {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.credit {
+  color: #168653;
+}
+
+.debit {
+  color: #30425b;
+}
+
+.disclaimer {
+  background: #fff6e9;
+  border: 1px solid #f5dfbd;
+  color: #88551c;
+  padding: 14px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+@media(max-width: 850px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 0 17px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .profile {
+    font-size: 12px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 25px 16px;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+
+  .balance {
+    font-size: 32px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100">
+      <path d="M8 85 L43 13 Q48 3 55 13 L88 85 L68 85 L49 43 L28 85 Z" fill="#1685ed"/>
+      <path d="M15 85 L55 85 L90 54 Q75 56 59 68 L15 85" fill="#ff982f"/>
+    </svg>
+    <div>Acumen<span>Fx</span></div>
+  </div>
+
+  <div class="profile">
+    <div class="avatar">A</div>
+    <span>Demo Customer</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h4>MAIN MENU</h4>
+    <a href="dashboard.html" class="active">▦ Dashboard</a>
+    <a href="accounts.html">▣ My Accounts</a>
+    <a href="cards.html">▣ My Cards</a>
+    <a href="notifications.html">♧ Notifications</a>
+    <a href="payments.html">⇧ Payments</a>
+    <a href="transactions.html">↔ Transactions</a>
+    <a href="support.html">? Support Center</a>
+
+    <h4>PERSONAL</h4>
+    <a href="profile.html">♙ My Profile</a>
+    <a href="settings.html">⚙ Settings</a>
+    <a href="index.html" onclick="sessionStorage.removeItem('acumenfxDemoSession')">↪ Sign Out</a>
+  </aside>
+
+  <main class="main">
+
+    <div class="welcome">
+      <div>
+        <h1>Good morning, Demo Customer</h1>
+        <p>Welcome to your AcumenFx account overview.</p>
+      </div>
+      <div class="demo-tag">DEMO ACCOUNT</div>
+    </div>
+
+    <div class="disclaimer">
+      This is a fictional banking dashboard. All balances,
+      account details and transactions shown here are examples.
+      No real money or banking services are involved.
+    </div>
+
+    <section class="balance-card" id="accounts">
+      <p>Total Demo Balance</p>
+      <div class="balance">$24,850.75</div>
+      <div class="account-number">
+        Demo Account · XXXX XXXX 4821
+      </div>
+    </section>
+
+    <div class="cards">
+      <div class="stat-card">
+        <p>Available Balance</p>
+        <h3>$18,450.75</h3>
+        <small>Fictional demo funds</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Savings Balance</p>
+        <h3>$6,400.00</h3>
+        <small>Fictional demo funds</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Account Status</p>
+        <h3>Demo Active</h3>
+        <small>Not a real bank account</small>
+      </div>
+    </div>
+
+    <section class="section" id="payments">
+      <div class="section-heading">
+        <h2>Quick Actions</h2>
+        <span>Demo features</span>
+      </div>
+
+    <a class="action" href="payments.html">
+  <div class="action-icon">⇧</div>
+  Transfer
+  <small>Demo only</small>
+</a>
+
+  <a class="action" href="payments.html">
+  <div class="action-icon">＋</div>
+  Add Money
+  <small>Demo only</small>
+</a>
+
+  <a class="action" href="statements.html">
+  <div class="action-icon">▤</div>
+  Statements
+  <small>Sample only</small>
+</a>
+
+  <div class="action">
+    <div class="action-icon">⚙</div>
+    <a href="profile.html">Profile</a>
+  </div>
+</div>
+    </section>
+
+    <section class="section" id="transactions">
+      <div class="section-heading">
+        <h2>Recent Activity</h2>
+        <a href="transactions.html">View All Transactions →</a>
+        <span>Sample transactions</span>
+      </div>
+
+      <div class="activity">
+        <div>
+          <div class="activity-name">Demo Salary Deposit</div>
+          <div class="activity-date">November 25, 2026</div>
+        </div>
+        <div class="amount credit">+$4,500.00</div>
+      </div>
+
+      <div class="activity">
+        <div>
+          <div class="activity-name">Online Shopping Example</div>
+          <div class="activity-date">November 23, 2026</div>
+        </div>
+        <div class="amount debit">-$125.50</div>
+      </div>
+
+      <div class="activity">
+        <div>
+          <div class="activity-name">Demo Savings Deposit</div>
+          <div class="activity-date">November 20, 2026</div>
+        </div>
+        <div class="amount credit">+$800.00</div>
+      </div>
+
+      <div class="activity">
+        <div>
+          <div class="activity-name">Utility Bill Example</div>
+          <div class="activity-date">November 18, 2026</div>
+        </div>
+        <div class="amount debit">-$95.00</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+
+<script>
+if (sessionStorage.getItem("acumenfxDemoSession") !== "active") {
+  window.location.replace("index.html");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Demo Settings</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #172c49;
+}
+
+header {
+  background: #06234b;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: #ff982f;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 0 18px;
+}
+
+.heading {
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #7b899c;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff3df;
+  color: #88551c;
+  border: 1px solid #f2dfbd;
+  padding: 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.settings-card {
+  background: white;
+  border: 1px solid #e5ebf3;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.settings-card h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: #8290a3;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.setting-row h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.setting-row p {
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #0a4389;
+  flex-shrink: 0;
+}
+
+select {
+  padding: 10px;
+  border: 1px solid #cbd6e5;
+  border-radius: 6px;
+  background: white;
+  color: #172c49;
+}
+
+button {
+  border: none;
+  background: #0a4389;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#message {
+  margin-top: 15px;
+  color: #a34b32;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media(max-width: 500px) {
+  .container {
+    margin-top: 27px;
+  }
+
+  .settings-card {
+    padding: 20px 17px;
+  }
+
+  .heading h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Acumen<span>Fx</span></div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Settings</h1>
+    <p>Manage your AcumenFx demonstration preferences.</p>
+  </div>
+
+  <div class="notice">
+    DEMONSTRATION SETTINGS ONLY. These preferences are not
+    connected to a real bank or financial account.
+  </div>
+
+  <section class="settings-card">
+    <h2>Appearance</h2>
+    <p class="description">
+      Customize how your demonstration dashboard is displayed.
+    </p>
+
+    <div class="setting-row">
+      <div>
+        <h3>Display Theme</h3>
+        <p>Choose your preferred appearance.</p>
+      </div>
+
+      <select id="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark (coming later)</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <h3>Compact Dashboard</h3>
+        <p>Preview a more compact layout preference.</p>
+      </div>
+
+      <input type="checkbox" id="compact">
+    </div>
+  </section>
+
+  <section class="settings-card">
+    <h2>Notifications</h2>
+    <p class="description">
+      Choose which sample notifications you would like to preview.
+    </p>
+
+    <div class="setting-row">
+      <div>
+        <h3>Account Activity</h3>
+        <p>Sample activity notification preference.</p>
+      </div>
+
+      <input type="checkbox" id="activity" checked>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <h3>Product Updates</h3>
+        <p>Sample updates and announcements.</p>
+      </div>
+
+      <input type="checkbox" id="updates">
+    </div>
+  </section>
+
+  <section class="settings-card">
+    <h2>Security Preferences</h2>
+    <p class="description">
+      These are informational demonstration preferences.
+      They do not change real security settings.
+    </p>
+
+    <div class="setting-row">
+      <div>
+        <h3>Two-Step Verification</h3>
+        <p>Preview a two-step verification preference.</p>
+      </div>
+
+      <input type="checkbox" id="verification">
+    </div>
+  </section>
+
+  <button id="saveSettings">Save Demo Preferences</button>
+
+  <p id="message" role="status"></p>
+
+</main>
+
+<script>
+document.getElementById("saveSettings").addEventListener("click", function() {
+  document.getElementById("message").textContent =
+    "This is a settings preview. Your preferences have not been saved.";
+});
+</script>
+<script src="demo-session.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Account Statements</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #17243b;
+  padding: 25px;
+}
+
+.header {
+  background: #101d35;
+  color: white;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #f4a27d;
+}
+
+.header small {
+  color: #c5d0e2;
+}
+
+.container {
+  max-width: 950px;
+  margin: 30px auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+button, .back {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button {
+  background: #1769d2;
+  color: white;
+}
+
+.back {
+  background: #e1e9f5;
+  color: #17345c;
+}
+
+.statement {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.watermark {
+  text-align: center;
+  color: #c34e38;
+  border: 2px dashed #d88b7c;
+  padding: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.statement-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.statement-head h2 {
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.summary-card {
+  background: #f3f7fc;
+  padding: 17px;
+  border-radius: 9px;
+}
+
+.summary-card small {
+  color: #718096;
+}
+
+.summary-card h3 {
+  margin-top: 9px;
+  font-size: 19px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 15px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e9edf3;
+  font-size: 13px;
+}
+
+th {
+  color: #718096;
+  background: #f7f9fc;
+}
+
+.in {
+  color: #16834b;
+  font-weight: bold;
+}
+
+.out {
+  color: #c34e38;
+  font-weight: bold;
+}
+
+.footer {
+  margin-top: 35px;
+  padding-top: 18px;
+  border-top: 1px solid #e5eaf1;
+  text-align: center;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+  body { padding: 12px; }
+  .statement { padding: 17px; }
+  .summary { grid-template-columns: 1fr; }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 550px; }
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .header, .top { display: none; }
+  .container { margin: 0; max-width: none; }
+  .statement { box-shadow: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">Acumen<span>Fx</span></div>
+  <small>Account Statements</small>
+</header>
+
+<main class="container">
+
+  <div class="top">
+    <a class="back" href="dashboard.html">← Back to Dashboard</a>
+    <button onclick="window.print()">Print Sample Statement</button>
+  </div>
+
+  <section class="statement">
+
+    <div class="watermark">
+      FICTIONAL DEMONSTRATION · NOT A BANK STATEMENT
+    </div>
+
+    <div class="statement-head">
+      <div>
+        <h2>Account Statement</h2>
+        <p class="muted">
+          AcumenFx Banking Demonstration<br>
+          Sample account holder: Demo Customer<br>
+          Account reference: XXXX XXXX 4821
+        </p>
+      </div>
+
+      <div>
+        <strong>Statement Period</strong>
+        <p class="muted">
+          November 1 – November 30, 2026<br>
+          Currency: USD
+        </p>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-card">
+        <small>Opening Balance</small>
+        <h3>$22,500.00</h3>
+      </div>
+
+      <div class="summary-card">
+        <small>Total Money In</small>
+        <h3 class="in">$3,250.00</h3>
+      </div>
+
+      <div class="summary-card">
+        <small>Closing Balance</small>
+        <h3>$24,850.75</h3>
+      </div>
+    </div>
+
+    <h3>Sample Transaction Details</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Reference</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Nov 25, 2026</td>
+            <td>Sample Deposit</td>
+            <td>DEMO-1004</td>
+            <td class="in">+$1,500.00</td>
+          </tr>
+
+          <tr>
+            <td>Nov 23, 2026</td>
+            <td>Sample Grocery Purchase</td>
+            <td>DEMO-1003</td>
+            <td class="out">-$125.50</td>
+          </tr>
+
+          <tr>
+            <td>Nov 20, 2026</td>
+            <td>Sample Payment Received</td>
+            <td>DEMO-1002</td>
+            <td class="in">+$750.00</td>
+          </tr>
+
+          <tr>
+            <td>Nov 18, 2026</td>
+            <td>Sample Online Purchase</td>
+            <td>DEMO-1001</td>
+            <td class="out">-$89.25</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      This document is fictional sample content created for the AcumenFx
+      website demonstration. It is not issued by a financial institution,
+      does not verify an account, and must not be used as proof of funds,
+      income, identity, or banking activity.
+      <br><br>
+      © 2026 AcumenFx Demo Project
+    </div>
+
+  </section>
+</main>
+
+<script src="demo-session.js"></script>
+</body>
+</html>

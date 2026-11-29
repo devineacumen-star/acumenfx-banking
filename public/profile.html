@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcumenFx | Demo Profile</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f5fa;
+  color: #172c49;
+}
+
+header {
+  background: #06234b;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: #ff982f;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 18px;
+}
+
+.heading {
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #7b899c;
+  font-size: 14px;
+}
+
+.notice {
+  background: #fff3df;
+  color: #88551c;
+  border: 1px solid #f2dfbd;
+  border-radius: 7px;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.profile-card {
+  background: white;
+  border: 1px solid #e5ebf3;
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 22px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #0b579e;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.identity h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.identity p {
+  color: #8290a3;
+  font-size: 13px;
+}
+
+.section-title {
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd6e5;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #1685ed;
+}
+
+button {
+  border: none;
+  background: #0a4389;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #062e62;
+}
+
+.secondary {
+  background: #eaf0f8;
+  color: #0a4389;
+  margin-left: 8px;
+}
+
+#message {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #a34b32;
+  line-height: 1.5;
+}
+
+@media(max-width: 500px) {
+  .container {
+    margin-top: 27px;
+  }
+
+  .profile-card {
+    padding: 22px 18px;
+  }
+
+  .identity h2 {
+    font-size: 18px;
+  }
+
+  .secondary {
+    margin: 10px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Acumen<span>Fx</span></div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>My Profile</h1>
+    <p>View your AcumenFx demonstration profile.</p>
+  </div>
+
+  <div class="notice">
+    DEMONSTRATION PROFILE ONLY. These details are fictional.
+    This page is not connected to a real banking service.
+  </div>
+
+  <section class="profile-card">
+
+    <div class="identity">
+      <div class="avatar">D</div>
+      <div>
+        <h2>Demo Customer</h2>
+        <p>AcumenFx Demo Member</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">Personal Information</h3>
+
+    <form id="profileForm">
+
+      <div class="field">
+        <label for="name">Display Name</label>
+        <input id="name" type="text" value="Demo Customer" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Demo Email</label>
+        <input id="email" type="email" value="customer@example.test" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Demo Phone Number</label>
+        <input id="phone" type="tel" value="000-000-0000">
+      </div>
+
+      <div class="field">
+        <label for="country">Country</label>
+        <select id="country">
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Nigeria</option>
+          <option>France</option>
+          <option>Canada</option>
+        </select>
+      </div>
+
+      <button type="submit">Update Demo Profile</button>
+      <button type="reset" class="secondary">Reset</button>
+
+      <p id="message" role="status"></p>
+
+    </form>
+
+  </section>
+
+</main>
+
+<script>
+document.getElementById("profileForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Profile editing is a preview only. Changes have not been saved.";
+});
+</script>
+
+<script src="demo-session.js"></script>
+</body>
+</html>
