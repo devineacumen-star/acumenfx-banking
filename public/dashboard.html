@@ -368,6 +368,7 @@ header {
     <a href="payments.html">⇧ Payments</a>
     <a href="transactions.html">↔ Transactions</a>
     <a href="support.html">? Support Center</a>
+    <a href="#" onclick="event.preventDefault(); fetch('/api/logout', {method:'POST', credentials:'same-origin'}).then(() => window.location.replace('/index.html')).catch(() => alert('Unable to sign out. Please try again.'));">Sign Out</a>
 
     <h4>PERSONAL</h4>
     <a href="profile.html">♙ My Profile</a>
@@ -495,9 +496,27 @@ header {
 
 
 <script>
-if (sessionStorage.getItem("acumenfxDemoSession") !== "active") {
-  window.location.replace("index.html");
-}
+(async function () {
+  try {
+    const response = await fetch("/api/me", {
+      method: "GET",
+      credentials: "same-origin"
+    });
+
+    if (!response.ok) {
+      window.location.replace("/index.html");
+      return;
+    }
+
+    const result = await response.json();
+
+    if (!result.authenticated) {
+      window.location.replace("/index.html");
+    }
+  } catch (error) {
+    window.location.replace("/index.html");
+  }
+})();
 </script>
 
 </body>

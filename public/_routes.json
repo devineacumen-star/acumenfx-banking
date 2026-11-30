@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/dashboard.html",
+    "/accounts.html",
+    "/cards.html",
+    "/transactions.html",
+    "/payments.html",
+    "/statements.html",
+    "/profile.html",
+    "/settings.html",
+    "/notifications.html",
+    "/support.html",
+    "/business.html"
+  ],
+  "exclude": []
+}

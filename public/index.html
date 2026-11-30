@@ -438,17 +438,19 @@ label {
       <h2>Online Banking Demo</h2>
       <p>Sign in to explore your demonstration account.</p>
 
-      <form id="loginForm">
+      <form id="loginForm" data-auth="login">
 
         <label for="email">User ID or Email Address</label>
         <input class="field" type="email" id="email"
+        name="username"
           placeholder="demo@example.test" required>
 
         <label for="password">Password</label>
 
         <div class="password-wrap">
           <input class="field" type="password" id="password"
-            placeholder="Enter demo password" required>
+            name="password"
+          placeholder="Enter demo password" required>
 
           <button type="button" class="show-btn"
             id="togglePassword">Show</button>
@@ -513,12 +515,7 @@ toggle.addEventListener("click", function() {
   }
 });
 
-document.getElementById("loginForm").addEventListener("submit", function(event) {
-  event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "Demo sign-in is not connected yet. No credentials were sent or saved.";
-});
 
 document.getElementById("forgotLink").addEventListener("click", function(event) {
   event.preventDefault();
@@ -527,6 +524,6 @@ document.getElementById("forgotLink").addEventListener("click", function(event) 
     "Demo password recovery will be added later.";
 });
 </script>
-
+<script src="auth.js"></script>
 </body>
 </html>

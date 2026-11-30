@@ -191,7 +191,7 @@ footer {
     banking information.
   </div>
 
-  <form id="registerForm">
+  <form id="registerForm" data-auth="register">
 
     <label for="fullname">Demo Display Name</label>
     <input
@@ -214,6 +214,7 @@ footer {
       type="text"
       id="username"
       placeholder="Choose a username"
+      name="username"
       required
     >
 
@@ -222,6 +223,7 @@ footer {
       type="password"
       id="password"
       placeholder="Enter a fictional password"
+      name="password"
       required
     >
 
@@ -247,6 +249,6 @@ document.getElementById("registerForm").addEventListener("submit", function(even
     "Registration is not connected yet. No information was sent or saved. We'll connect the demo account system in a later step.";
 });
 </script>
-
+<script src="auth.js"></script>
 </body>
 </html>
