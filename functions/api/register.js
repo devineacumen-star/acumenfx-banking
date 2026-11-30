@@ -1,17 +1,14 @@
-
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" }
+    headers: {
+      "Content-Type": "application/json"
+    }
   });
 }
 
 function toBase64(bytes) {
-  let binary = "";
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
-  return btoa(binary);
+  return btoa(String.fromCharCode(...bytes));
 }
 
 async function hashPassword(password) {
@@ -43,22 +40,21 @@ async function hashPassword(password) {
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.DB) {
-      return json({ error: "Database connection is unavailable." }, 500);
+      return json({ error: "Database connection unavailable." }, 500);
     }
 
     const body = await request.json();
+
     const username = String(body.username || "").trim().toLowerCase();
     const password = String(body.password || "");
 
-    if (!/^[a-z0-9_-]{3,24}$/.test(username)) {
+    if (
+      !/^[a-z0-9_-]{3,24}$/.test(username) ||
+      password.length < 10 ||
+      password.length > 128
+    ) {
       return json({
-        error: "Username must be 3–24 characters using letters, numbers, underscores or hyphens."
-      }, 400);
-    }
-
-    if (password.length < 10 || password.length > 128) {
-      return json({
-        error: "Password must be between 10 and 128 characters."
+        error: "Username or password does not meet the requirements."
       }, 400);
     }
 
@@ -74,10 +70,13 @@ export async function onRequestPost({ request, env }) {
     }, 201);
 
   } catch (error) {
-    if (error.message && error.message.toLowerCase().includes("unique")) {
-      return json({ error: "That username is already taken." }, 409);
+    if (
+      error.message &&
+      error.message.toLowerCase().includes("unique")
+    ) {
+      return json({ error: "Username is already taken." }, 409);
     }
 
-    return json({ error: "Unable to create the demo account." }, 500);
+    return json({ error: "Unable to create demo account." }, 500);
   }
 }
