@@ -10,7 +10,6 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -241,14 +240,6 @@ footer {
   and no information is transmitted or saved.
 </footer>
 
-<script>
-document.getElementById("registerForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  document.getElementById("message").textContent =
-    "Registration is not connected yet. No information was sent or saved. We'll connect the demo account system in a later step.";
-});
-</script>
 <script src="auth.js"></script>
 </body>
 </html>
