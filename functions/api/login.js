@@ -112,8 +112,8 @@ export async function onRequestPost({ request, env }) {
     );
 
     if (!validPassword) {
-      return json({ error: "Invalid username or password." }, 401);
-    }
+  return json({ error: "Diagnostic: password verification failed." }, 401);
+}
 
     const randomBytes = crypto.getRandomValues(new Uint8Array(32));
 
