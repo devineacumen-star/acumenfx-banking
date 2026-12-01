@@ -368,7 +368,11 @@ header {
     <a href="payments.html">⇧ Payments</a>
     <a href="transactions.html">↔ Transactions</a>
     <a href="support.html">? Support Center</a>
-    <a href="#" onclick="event.preventDefault(); fetch('/api/logout', {method:'POST', credentials:'same-origin'}).then(() => window.location.replace('/index.html')).catch(() => alert('Unable to sign out. Please try again.'));">Sign Out</a>
+    <a href="#" 
+   style="display:block; padding:14px 16px; margin-top:20px; color:#ffb08d; font-weight:600;"
+   onclick="event.preventDefault(); fetch('/api/logout', {method:'POST', credentials:'same-origin'}).then(() => window.location.replace('/index.html')).catch(() => alert('Unable to sign out. Please try again.'));">
+   Sign Out
+</a>
 
     <h4>PERSONAL</h4>
     <a href="profile.html">♙ My Profile</a>
