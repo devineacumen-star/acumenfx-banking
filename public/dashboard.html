@@ -334,6 +334,45 @@ header {
     padding: 18px;
   }
 }
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 75px;
+    left: 0;
+    bottom: 0;
+    width: 235px;
+    z-index: 1000;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    width: 100%;
+    padding: 25px 18px;
+  }
+}
 </style>
 </head>
 
@@ -347,6 +386,7 @@ header {
     </svg>
     <div>Acumen<span>Fx</span></div>
   </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
   <div class="profile">
     <div class="avatar">A</div>
@@ -523,6 +563,14 @@ if (displayName && result.user?.displayName) {
     window.location.replace("/index.html");
   }
 })();
+</script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const sidebar = document.querySelector(".sidebar");
+
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
 </script>
 
 </body>
