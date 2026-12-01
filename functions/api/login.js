@@ -102,9 +102,9 @@ export async function onRequestPost({ request, env }) {
       "SELECT id, username, password_hash FROM users WHERE username = ?"
     ).bind(username).first();
 
-    if (!user) {
-      return json({ error: "Invalid username or password." }, 401);
-    }
+  if (!user) {
+  return json({ error: "Diagnostic: username not found." }, 401);
+}
 
     const validPassword = await verifyPassword(
       password,
