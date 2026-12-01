@@ -8,6 +8,7 @@ document.addEventListener("submit", async (event) => {
   const action = form.dataset.auth;
   const username = form.querySelector('[name="username"]')?.value.trim();
   const password = form.querySelector('[name="password"]')?.value;
+  const fullname = form.querySelector('[name="fullname"]')?.value.trim();
 
   const submitButton = form.querySelector('[type="submit"]');
 
@@ -44,7 +45,7 @@ document.addEventListener("submit", async (event) => {
         "Content-Type": "application/json"
       },
       credentials: "same-origin",
-      body: JSON.stringify({ username, password })
+      body: JSON.stringify({ username, password fullname })
     });
 
     const result = await response.json();

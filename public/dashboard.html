@@ -380,7 +380,7 @@ header {
 
     <div class="welcome">
       <div>
-        <h1>Good morning, Demo Customer</h1>
+        <h1>Good morning, <span id="displayName">Demo Customer</span></h1>
         <p>Welcome to your AcumenFx account overview.</p>
       </div>
       <div class="demo-tag">DEMO ACCOUNT</div>
@@ -509,6 +509,11 @@ header {
     }
 
     const result = await response.json();
+    const displayName = document.getElementById("displayName");
+
+if (displayName && result.user?.displayName) {
+  displayName.textContent = result.user.displayName;
+}
 
     if (!result.authenticated) {
       window.location.replace("/index.html");

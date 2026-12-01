@@ -27,7 +27,7 @@ export async function onRequestGet({ request, env }) {
     const now = Math.floor(Date.now() / 1000);
 
     const session = await env.DB.prepare(`
-      SELECT users.id, users.username
+      SELECT users.id, users.username, users.display_name
       FROM sessions
       JOIN users ON users.id = sessions.user_id
       WHERE sessions.token_hash = ?
@@ -40,10 +40,11 @@ export async function onRequestGet({ request, env }) {
 
     return json({
       authenticated: true,
-      user: {
-        id: session.id,
-        username: session.username
-      }
+    user: {
+  id: session.id,
+  username: session.username,
+  displayName: session.display_name
+}
     });
 
   } catch (error) {

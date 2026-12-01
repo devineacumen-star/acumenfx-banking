@@ -47,6 +47,7 @@ export async function onRequestPost({ request, env }) {
 
     const username = String(body.username || "").trim().toLowerCase();
     const password = String(body.password || "");
+    const displayName = String(body.fullname || "").trim();
 
     if (
       !/^[a-z0-9_-]{3,24}$/.test(username) ||
@@ -61,8 +62,8 @@ export async function onRequestPost({ request, env }) {
     const passwordHash = await hashPassword(password);
 
     await env.DB.prepare(
-      "INSERT INTO users (username, password_hash) VALUES (?, ?)"
-    ).bind(username, passwordHash).run();
+  "INSERT INTO users (username, password_hash, display_name) VALUES (?, ?, ?)"
+).bind(username, passwordHash, displayName).run();
 
     return json({
       success: true,
