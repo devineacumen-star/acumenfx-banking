@@ -225,7 +225,7 @@ footer {
       <div class="card-bottom">
         <div>
           <small>Cardholder</small><br>
-          DEMO CUSTOMER
+          <span id="cardholderName">Demo Customer</span>
         </div>
         <div>
           <small>Type</small><br>
@@ -248,10 +248,10 @@ footer {
       <div class="card-bottom">
         <div>
           <small>Cardholder</small><br>
-          DEMO CUSTOMER
+          <span id="cardholderName">Demo Customer</span>
         </div>
         <div>
-          <small>Type</small><br>
+          <small> type </small><br>
           VIRTUAL
         </div>
       </div>
@@ -289,5 +289,16 @@ footer {
   © 2026 AcumenFx · Fictional Banking Demonstration
 </footer>
 <script src="demo-session.js"></script>
+<script>
+  fetch("/api/me", { credentials: "same-origin" })
+    .then(response => response.json())
+    .then(result => {
+      if (result.authenticated && result.user.displayName) {
+        document.getElementById("cardholderName").textContent =
+          result.user.displayName.toUpperCase();
+      }
+    })
+    .catch(error => console.error("Unable to load cardholder name:", error));
+</script>
 </body>
 </html>
