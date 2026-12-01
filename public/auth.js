@@ -45,7 +45,7 @@ document.addEventListener("submit", async (event) => {
         "Content-Type": "application/json"
       },
       credentials: "same-origin",
-      body: JSON.stringify({ username, password fullname })
+      body: JSON.stringify({ username, password, fullname })
     });
 
     const result = await response.json();
