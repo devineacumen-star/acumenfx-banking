@@ -229,12 +229,6 @@ button:hover {
     <p>Explore the payment features in your AcumenFx </p>
   </div>
 
-  <div class="notice">
-    DEMONSTRATION ONLY. This page is not connected to any bank.
-    No payment, transfer, deposit or withdrawal can be completed.
-    Do not enter real financial or recipient information.
-  </div>
-
   <div class="grid">
 
     <section class="card">
@@ -344,7 +338,7 @@ document.getElementById("transferForm").addEventListener("submit", function(even
   event.preventDefault();
 
   document.getElementById("message").textContent =
-    "This is a demonstration only. No transfer was created, submitted or processed.";
+    "You're not on a trusted device and your action is not authorized. Your attempt is denied.";
 });
 </script>
 <script src="demo-session.js"></script>
