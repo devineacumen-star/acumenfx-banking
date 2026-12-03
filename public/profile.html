@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AcumenFx | Demo Profile</title>
+<title>AcumenFx | Profile</title>
 
 <style>
 * {
@@ -200,12 +200,7 @@ button:hover {
 
   <div class="heading">
     <h1>My Profile</h1>
-    <p>View your AcumenFx demonstration profile.</p>
-  </div>
-
-  <div class="notice">
-    DEMONSTRATION PROFILE ONLY. These details are fictional.
-    This page is not connected to a real banking service.
+    <p>View your AcumenFx profile.</p>
   </div>
 
   <section class="profile-card">
@@ -213,8 +208,8 @@ button:hover {
     <div class="identity">
       <div class="avatar">D</div>
       <div>
-        <h2>Demo Customer</h2>
-        <p>AcumenFx Demo Member</p>
+        <h2><span id="displayName"> Demo Customer</span> Customer</h2>
+        <p>AcumenFx Member</p>
       </div>
     </div>
 
@@ -228,12 +223,12 @@ button:hover {
       </div>
 
       <div class="field">
-        <label for="email">Demo Email</label>
+        <label for="email"> Email</label>
         <input id="email" type="email" value="customer@example.test" required>
       </div>
 
       <div class="field">
-        <label for="phone">Demo Phone Number</label>
+        <label for="phone">Phone Number</label>
         <input id="phone" type="tel" value="000-000-0000">
       </div>
 
@@ -242,13 +237,13 @@ button:hover {
         <select id="country">
           <option>United States</option>
           <option>United Kingdom</option>
-          <option>Nigeria</option>
+          <option>Australia</option>
           <option>France</option>
           <option>Canada</option>
         </select>
       </div>
 
-      <button type="submit">Update Demo Profile</button>
+      <button type="submit">Update Profile</button>
       <button type="reset" class="secondary">Reset</button>
 
       <p id="message" role="status"></p>
@@ -264,7 +259,7 @@ document.getElementById("profileForm").addEventListener("submit", function(event
   event.preventDefault();
 
   document.getElementById("message").textContent =
-    "Profile editing is a preview only. Changes have not been saved.";
+    "Editing profile must be on a trusted device or by authorization. Changes have not been saved.";
 });
 </script>
 
