@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AcumenFx | Demo Payments</title>
+<title>AcumenFx | Payments</title>
 
 <style>
 * {
@@ -226,7 +226,7 @@ button:hover {
 
   <div class="heading">
     <h1>Payments & Transfers</h1>
-    <p>Explore the payment features in your AcumenFx demonstration.</p>
+    <p>Explore the payment features in your AcumenFx </p>
   </div>
 
   <div class="notice">
@@ -239,16 +239,16 @@ button:hover {
 
     <section class="card">
 
-      <h2>Explore a Demo Transfer</h2>
+      <h2>Make a Transfer</h2>
 
       <p>
-        Enter fictional details to preview the payment form.
-        Submitting it will not create a transaction.
+        Enter recipient details and preview the payment
+        Submitting will create a transaction (Only an authorized device can initiate a transfer ! )
       </p>
 
       <form id="transferForm">
 
-        <label for="recipient">Fictional Recipient Name</label>
+        <label for="recipient">Recipient Name</label>
         <input
           class="field"
           id="recipient"
@@ -257,16 +257,16 @@ button:hover {
           required
         >
 
-        <label for="account">Fictional Account Reference</label>
+        <label for="account">Account Reference</label>
         <input
           class="field"
           id="account"
           type="text"
-          placeholder="DEMO-ACCOUNT-001"
+          placeholder="ACCOUNT-001"
           required
         >
 
-        <label for="amount">Demo Amount</label>
+        <label for="amount">Amount</label>
         <input
           class="field"
           id="amount"
@@ -282,12 +282,12 @@ button:hover {
           class="field"
           id="description"
           type="text"
-          placeholder="Example payment"
+          placeholder="payment"
           required
         >
 
         <button class="transfer-button" type="submit">
-          Preview Demo Transfer
+          Preview Transfer
         </button>
 
         <p id="message" role="status"></p>
@@ -300,16 +300,12 @@ button:hover {
 
       <h2>Payment Services</h2>
 
-      <p>
-        Explore the types of payment services represented
-        in this fictional banking interface.
-      </p>
 
       <div class="payment-option">
         <div class="payment-icon">↗</div>
         <div>
           <h3>Bank Transfers</h3>
-          <p>Illustrative transfer interface</p>
+          <p> transfer interface</p>
         </div>
       </div>
 
@@ -317,7 +313,7 @@ button:hover {
         <div class="payment-icon">▤</div>
         <div>
           <h3>Bill Payments</h3>
-          <p>Illustrative bill payment interface</p>
+          <p> bill payment interface</p>
         </div>
       </div>
 
@@ -325,7 +321,7 @@ button:hover {
         <div class="payment-icon">＋</div>
         <div>
           <h3>Account Deposits</h3>
-          <p>Illustrative deposit interface</p>
+          <p>deposit interface</p>
         </div>
       </div>
 
@@ -333,13 +329,8 @@ button:hover {
         <div class="payment-icon">↙</div>
         <div>
           <h3>Withdrawals</h3>
-          <p>Illustrative withdrawal interface</p>
+          <p>withdrawal interface</p>
         </div>
-      </div>
-
-      <div class="bottom-note">
-        These are visual demonstrations only. No payment
-        provider or financial institution is connected.
       </div>
 
     </section>
