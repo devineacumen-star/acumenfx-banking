@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AcumenFx | Demo Settings</title>
+<title>AcumenFx | Settings</title>
 
 <style>
 * {
@@ -174,18 +174,18 @@ button {
 
   <div class="heading">
     <h1>Settings</h1>
-    <p>Manage your AcumenFx demonstration preferences.</p>
+    <p>Manage your AcumenFx preferences.</p>
   </div>
 
   <div class="notice">
-    DEMONSTRATION SETTINGS ONLY. These preferences are not
-    connected to a real bank or financial account.
+    FOR AUTHORIZED DEVICES ONLY . These preferences can only be
+     set on a trusted or an authorized device.
   </div>
 
   <section class="settings-card">
     <h2>Appearance</h2>
     <p class="description">
-      Customize how your demonstration dashboard is displayed.
+      Customize how your dashboard is displayed.
     </p>
 
     <div class="setting-row">
@@ -213,13 +213,13 @@ button {
   <section class="settings-card">
     <h2>Notifications</h2>
     <p class="description">
-      Choose which sample notifications you would like to preview.
+      Choose which notifications you would like to Receive.
     </p>
 
     <div class="setting-row">
       <div>
         <h3>Account Activity</h3>
-        <p>Sample activity notification preference.</p>
+        <p> Activity notification preference.</p>
       </div>
 
       <input type="checkbox" id="activity" checked>
@@ -228,7 +228,7 @@ button {
     <div class="setting-row">
       <div>
         <h3>Product Updates</h3>
-        <p>Sample updates and announcements.</p>
+        <p>Updates and announcements.</p>
       </div>
 
       <input type="checkbox" id="updates">
@@ -238,21 +238,20 @@ button {
   <section class="settings-card">
     <h2>Security Preferences</h2>
     <p class="description">
-      These are informational demonstration preferences.
+      These are informational preferences.
       They do not change real security settings.
     </p>
 
     <div class="setting-row">
       <div>
         <h3>Two-Step Verification</h3>
-        <p>Preview a two-step verification preference.</p>
       </div>
 
       <input type="checkbox" id="verification">
     </div>
   </section>
 
-  <button id="saveSettings">Save Demo Preferences</button>
+  <button id="saveSettings">Save Preferences</button>
 
   <p id="message" role="status"></p>
 
@@ -261,7 +260,7 @@ button {
 <script>
 document.getElementById("saveSettings").addEventListener("click", function() {
   document.getElementById("message").textContent =
-    "This is a settings preview. Your preferences have not been saved.";
+    "This is setting Can not br saved, Retry on a trusted device.";
 });
 </script>
 <script src="demo-session.js"></script>
